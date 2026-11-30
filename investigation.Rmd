@@ -18,6 +18,8 @@ knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(janitor)
 library(tidymodels)
+library(rsample)
+library(broom)
       
 # Add any other libraries here
 
@@ -266,9 +268,68 @@ ggplot(holiday_hourly,
   ) +
   theme_minimal()
  
+
+# Bootstrap Confidence Intervals for Model 3
+
+set.seed(1234)
+
+weather_boot <- bootstraps(weather_data, times = 1000)
+
+weather_boot
+
+weather_models <- weather_boot %>%
+  mutate(
+    model = map(splits, ~ lm(
+      rented_bike_count ~ temperature +
+        humidity_percent + rain_status +
+        factor(hour) + seasons + holiday,
+      data = .
+    )),
+    coef_info = map(model, tidy)
+  )
+
+weather_models
     
+weather_coefs <- weather_models %>%
+  select(id, coef_info) %>%
+  unnest(coef_info)
 
+weather_coefs
 
+weather_ci <- weather_coefs %>%
+  filter(term == "temperature" |
+         term == "humidity_percent" |
+         term == "rain_statusRain") %>%
+  group_by(term) %>%
+  summarise(
+    n = n(),
+    lower = quantile(estimate, 0.025),
+    upper = quantile(estimate, 0.975)
+  )
+
+weather_ci
+
+weather_coefs %>%
+  filter(term == "temperature" |
+         term == "humidity_percent" |
+         term == "rain_statusRain") %>%
+  ggplot(aes(x = estimate)) +
+  geom_histogram(bins = 30) +
+  geom_vline(data = weather_ci,
+             aes(xintercept = lower),
+             colour = "red",
+             linetype = "dashed") +
+  geom_vline(data = weather_ci,
+             aes(xintercept = upper),
+             colour = "red",
+             linetype = "dashed") +
+  facet_wrap(~term, scales = "free_x") +
+  labs(
+    title = "Bootstrap Distributions of Weather Coefficients",
+    x = "Coefficient Estimate",
+    y = "Frequency"
+  ) +
+  theme_minimal()
 
 ```
 

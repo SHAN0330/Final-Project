@@ -3,8 +3,8 @@
   <head>
     <title>Seoul Bike Sharing Demand</title>
     <meta charset="utf-8" />
-    <meta name="author" content="Team name   Names of team members" />
-    <meta name="date" content="2026-11-27" />
+    <meta name="author" content="Team name   SDH" />
+    <meta name="date" content="2026-11-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -19,13 +19,13 @@ class: center, middle, inverse, title-slide
 ## An analysis of factors affecting hourly bike rental demand in Seoul
 ]
 .author[
-### Team name <br> Names of team members
+### Team name <br> SDH
 ]
 .institute[
 ### University of Edinburgh
 ]
 .date[
-### 2026-11-27
+### 2026-11-30
 ]
 
 ---
@@ -37,20 +37,25 @@ class: center, middle, inverse, title-slide
 
 
 
-# Research Questions
+# Research Questions &amp; Dataset Overview
 
-## RQ1
-How does bike rental demand vary across different hours of the day and seasons?
-
-## RQ2
-How are weather conditions associated with hourly bike rental demand?
-
-## RQ3
-How do bike rental patterns differ between holidays and non-holidays?
----
-# Dataset Overview
-
+**Overall Research Question :**
+How do temporal patterns and weather conditions relate to bike rental demand in Seoul?
 .pull-left[
+### Research Questions
+
+**RQ1 - Time and Season:** 
+How does bike rental demand vary by hour and season?
+
+**RQ2 - Weather Conditions:** 
+How is hourly demand associated with weather conditions?
+
+**RQ3 - Holiday Status(Covered in the report only)**
+How do bike rental patterns differ between holidays and non-holidays?
+]
+
+.pull-right[
+### Dataset Overview
 
 **Data Source**
 UCI Machine Learning Repository
@@ -58,21 +63,11 @@ UCI Machine Learning Repository
 **Dataset Characteristics**
 - 8,760 original hourly observations
 - 14 variables
-- 8,465 observations after cleaning
 
 **Data Preparation**
 - Standardised column names
 - Checked missing values and duplicates
 - Removed 295 non-functioning hourly observations
-
-]
-
-.pull-right[
-
-&lt;img src="img/seoul-bike.jpg" alt="" width="100%" /&gt;
-
-Photo source: [GINA](https://ginatw.com/seoulbike/)
-
 ]
 
 ---
@@ -85,43 +80,31 @@ class: inverse center middle
 
 #Hourly Bike Rental Patterns
 .pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-1-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
 ###Key Findings
 - Two peaks at 8 am and 6 pm.
-- Evening peak: approximately 1,550 rentals per hour.
-- Lowest demand around 4–5 am.
-- The pattern may be associated with commuting.
-]
----
-
-# Average Hourly Bike Rentals by Season
-.pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="100%" /&gt;
-]
-
-.pull-right[
-###Key Findings
-- Summer has the highest average rental demand.
-- Autumn and spring show relatively high demand.
-- Winter has the lowest rental demand.
-- Seasonal differences are associated with weather conditions.
+- Morning peak: approximately 1050 rentals per hour.
+- Evening peak: approximately 1550 rentals per hour.
+- This pattern may reflect commuting behaviour.
 ]
 ---
 
 # Hourly Bike Rental Patterns by Season
 .pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-4-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
 ### Key Findings
-- Morning and evening peaks appear across seasons.
-- Summer evening demand exceeds 2,000 rentals/hour.
-- Winter has substantially lower rental demand.
-- Rental patterns vary by both hour and season.
+- Daily rental patterns are similar across seasons.
+- Summer has the highest overall demand, while winter has the lowest.
+- Evening peaks are generally higher than morning peaks.
+
+### RQ1 Conclusion
+- Rental demand varies substantially by both hour and season.
 ]
 ---
 class: inverse center middle
@@ -129,170 +112,133 @@ class: inverse center middle
 ---
 # Bike Rentals VS Temperature
 .pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-5-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
 ### Key Findings
 - Rental demand generally increases with temperature.
-- Demand peaks at approximately 25–30°C.
-- Demand decreases at higher temperatures.
+- Demand peaks at approximately 25–30°C and decreases at higher temperatures.
 - The relationship is non-linear.
-- Temperature alone cannot fully explain rental demand.
-]
----
-
-# Bike Rentals vs Humidity
-.pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="100%" /&gt;
-]
-
-.pull-right[
-### Key Findings
-- Rental demand peaks at around 50% humidity.
-- Demand decreases sharply above 75% humidity.
-- The relationship is non-linear.
-- Humidity alone cannot fully explain rental demand.
 ]
 ---
 
 # Average Bike Rentals by Rainfall Level
 .pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-4-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
 ### Key Findings
-- Dry conditions: approximately 765 rentals/hour.
-- Light rainfall: around 200 rentals/hour.
-- Demand remains low during heavier rainfall.
-- Rainfall is negatively associated with rental demand.
+- Rental demand is highest under dry conditions.
+- Average hourly rentals decrease from approximately 750 without rain to 200 with light rain.
+- Higher rainfall levels means lower rental demand.
 ]
 ---
 
 
 
-# Regression Models and Equations
+# Regression Models &amp; Comparison
 
-### Model 1: Temperature Only
+.pull-left[
 
-Predicted hourly bike rentals = 348 + 29.9 × Temperature
+### Regression Models
 
-### Model 2: Weather Variables
+**Model 1: Temperature Only**
 
-Predicted hourly bike rentals = 767.33 + 32.64 × Temperature
-- 7.33 × Humidity - 473.55 × Rain Status
+Rentals ~ Temperature
 
-Rain Status: 0 = No Rain, 1 = Rain.
+**Model 2: Weather Variables**
 
-### Model 3: Weather and Other Factors
+Rentals ~ Temperature + Humidity + Rain Status
 
-Additional variables: Hour, Season and Holiday Status.
+**Model 3: Adjusted Weather Model**
 
----
+Rentals ~ Temperature + Humidity + Rain Status + Hour + Season + Holiday
 
-# Regression Model Comparison
+*Hour, season and holiday are categorical variables.*
+
+*Rain Status: 0 = No Rain, 1 = Rain.*
+]
+
+.pull-right[
+
+### Model Comparison
 
 
-|Model                  | R_squared| Adjusted_R_squared|  Sigma|
-|:----------------------|---------:|------------------:|------:|
-|Temperature Only       |     0.317|              0.317| 531.02|
-|Weather Model          |     0.433|              0.432| 483.91|
-|Adjusted Weather Model |     0.677|              0.676| 365.85|
+|Model   | R_squared| Adjusted_R_squared|    RSE|
+|:-------|---------:|------------------:|------:|
+|Model 1 |     0.317|              0.317| 531.02|
+|Model 2 |     0.433|              0.432| 483.91|
+|Model 3 |     0.677|              0.676| 365.85|
 
 ### Key Findings
 
-- R-squared increases from 0.317 to 0.677.
-- Adjusted R-squared increases across all three models.
-- Residual standard error decreases from 531.02 to 365.85.
-- Model 3 provides the best fit to the observed data.
+- Weather variables provide greater explanatory power than temperature alone.
+- Model 3 provides the best fit to the observed data with smaller RSE.
+]
 
 ---
 
 # Regression Coefficients Comparison
 
 
-|Variable    | Weather_Model| Adjusted_Weather_Model|
-|:-----------|-------------:|----------------------:|
-|Temperature |         32.64|                  24.46|
-|Humidity    |         -7.33|                  -5.63|
-|Rain Status |       -473.55|                -522.56|
+|Variable    | Weather_Model| Adjusted_Weather_Model| CI_Lower| CI_Upper|
+|:-----------|-------------:|----------------------:|--------:|--------:|
+|Temperature |         32.64|                  24.46|    23.20|    25.86|
+|Humidity    |         -7.33|                  -5.63|    -6.11|    -5.14|
+|Rain Status |       -473.55|                -522.56|  -558.83|  -483.09|
+*95% bootstrap confidence intervals for Model 3, based on 1,000 resamples.*
 
-### Key Findings
+**Key Findings**
 
-- Temperature is positively associated with rental demand.
-- Humidity and rainfall are negatively associated with rental demand.
-- Rainy hours are associated with around 523 fewer rentals in Model 3, holding other variables constant.
-- Coefficients change after accounting for hour, season and holiday status.
+- Weather associations remain after accounting for hour, season and holiday status.
+- Rainy hours are associated with approximately 523 fewer rentals while holding other variables constant.
+- All three confidence intervals exclude zero, supporting the weather-related associations.
 
+**RQ2 Conclusion**
+
+- Moderate temperatures and dry conditions are associated with higher rental demand, while higher humidity is associated with lower demand.
 ---
 
-#Residual Analysis for Model 3:
+# Residual Analysis for Model 3
 .pull-left[
 
-&lt;img src="presentation_files/figure-html/unnamed-chunk-10-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
 ### Key Findings
-- Residual variability increases at higher fitted values.
-- The constant variance assumption may not hold.
-- Some predicted rental counts are negative.
-- The linear model has limitations despite its higher R-squared.
-]
----
 
-class: inverse center middle
-## RQ3: Holiday Status
----
-# Daily Bike Rentals: Holidays vs Non-Holidays
-.pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-11-1.png" alt="" width="100%" /&gt;
+- Residual variability increases at higher fitted values, suggesting non-constant variance.
+- Negative fitted values are unrealistic because rental counts cannot be negative.
+- The residual pattern suggests that the linear model may not fully capture the underlying relationships.
+
+### Model Evaluation
+
+- Despite its higher R-squared, Model 3 still has limitations in modelling bike rental demand.
 ]
 
-.pull-right[
-### Key Findings
-- Holiday median: approximately 7,000 rentals/day.
-- Non-holiday median: approximately 19,000 rentals/day.
-- Non-holidays generally have higher rental demand.
-- The two distributions overlap considerably.
-]
----
-
-# Hourly Bike Rental Patterns by Holiday Status
-.pull-left[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-12-1.png" alt="" width="100%" /&gt;
-]
-
-.pull-right[
-### Key Findings
-- Non-holidays show two peaks at 8 am and 6 pm.
-- Non-holiday evening peak: around 1,600 rentals/hour.
-- Holiday demand peaks at around 875 rentals/hour in the late afternoon.
-- These differences may be associated with commuting and leisure activities.
-]
 ---
 
 class:inverse center middle
-##Findings &amp; Discussion
+##Limitations &amp; Conclusions
 ---
-class: middle
-# Conclusion
+class:middle
+# Key Limitations
 
-### Time and Season
+### Data Limitations
 
-- Rental demand peaks at 8 am and 6 pm.
-- Summer has the highest demand, while winter has the lowest.
+- Observational data cannot establish causation.
+- Actual trip purposes are not recorded.
+- The dataset covers only one city and a limited time period.
 
-### Weather Conditions
+### Model Limitations
 
-- Moderate temperatures and dry conditions are associated with higher rental demand.
-- Model 3 explains 67.7% of the observed variation in hourly bike rentals.
-
-### Holiday Status
-
-- Non-holidays generally have higher rental demand.
-- Different hourly rental patterns may reflect differences in commuting and leisure activities.
+- Potential confounding between weather and temporal variables remains.
+- Linear regression may not fully capture non-linear relationships.
+- Temporal correlations may affect bootstrap confidence intervals.
+- Model performance was not evaluated on independent test data.
 ---
 
 # Applications
@@ -303,26 +249,19 @@ class: middle
 
 ### 3. Consider weather conditions when planning bike distribution.
 
-### 4. Adopt different allocation strategies for holidays and non-holidays.
-
 ---
-class:middle
-# Key Limitations
+# Overall Conclusion
 
-### Data Limitations
+- Bike rental demand in Seoul is associated with both temporal patterns and weather conditions.
 
-- Observational data cannot establish causation.
-- Actual trip purposes are not recorded.
-- The dataset covers only one city and a limited time period.
-- Holiday and non-holiday sample sizes are unequal.
+- Weather and temporal factors provide complementary information about rental demand.
 
-### Model Limitations
+- Combining these factors improves our understanding of rental demand, although the linear model cannot fully capture its complexity.
 
-- Potential confounding between weather and temporal variables.
-- Linear regression may not capture non-linear relationships.
-- Hourly observations may not be independent.
-- Model performance was not evaluated on independent test data.
+- Effective bike-sharing management should consider both recurring demand patterns and changing environmental conditions.
 ---
+class: center middle
+Thanks For Listening!
 
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
