@@ -225,14 +225,71 @@ model_comparison <- data.frame(
 )
 model_comparison
 
+# Bootstrap Confidence Intervals for Model 3
+
+set.seed(1234)
+weather_boot <- bootstraps(weather_data, times = 1000)
+weather_models <- weather_boot %>%
+  mutate(
+    model = map(splits, ~ lm(
+      rented_bike_count ~ temperature +
+        humidity_percent + rain_status +
+        factor(hour) + seasons + holiday,
+      data = .
+    )),
+    coef_info = map(model, tidy)
+  )
+
+weather_coefs <- weather_models %>%
+  select(id, coef_info) %>%
+  unnest(coef_info)
+
+weather_ci <- weather_coefs %>%
+  filter(term == "temperature" |
+         term == "humidity_percent" |
+         term == "rain_statusRain") %>%
+  group_by(term) %>%
+  summarise(
+    n = n(),
+    lower = quantile(estimate, 0.025),
+    upper = quantile(estimate, 0.975)
+  )
+
+
 coefficient_comparison <- data.frame(
   Variable = c("Temperature",
                "Humidity",
                "Rain Status"),
   Weather_Model = c(32.64, -7.33, -473.55),
-  Adjusted_Weather_Model = c(24.46, -5.63, -522.56)
+  Adjusted_Weather_Model = c(24.46, -5.63, -522.56),
+  CI_Lower = c(23.20, -6.11, -558.83),
+  CI_Upper = c(25.86, -5.14, -483.09)
 )
 coefficient_comparison
+
+# Bootstrap Distributions of Weather Coefficients
+
+weather_coefs %>%
+  filter(term == "temperature" |
+         term == "humidity_percent" |
+         term == "rain_statusRain") %>%
+  ggplot(aes(x = estimate)) +
+  geom_histogram(bins = 30) +
+  geom_vline(data = weather_ci,
+             aes(xintercept = lower),
+             colour = "red",
+             linetype = "dashed") +
+  geom_vline(data = weather_ci,
+             aes(xintercept = upper),
+             colour = "red",
+             linetype = "dashed") +
+  facet_wrap(~term, scales = "free_x") +
+  labs(
+    title = "Bootstrap Distributions of Weather Coefficients",
+    x = "Coefficient Estimate",
+    y = "Frequency"
+  ) +
+  theme_minimal()
 ```
 
 According to Regression analysis Temperature only: Predicted hourly bike rentals = 348 + 29.9 × Temperature.
