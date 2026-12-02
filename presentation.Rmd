@@ -368,17 +368,18 @@ class:middle
 - Temporal correlations may affect bootstrap confidence intervals.
 - Model performance was not evaluated on independent test data.
 ---
-
+class: middle
 # Applications
-
+<br><br>
 ### 1. Increase bike availability before morning and evening peak hours.
-
+<br>
 ### 2. Allocate more bicycles during warmer seasons.
-
+<br>
 ### 3. Consider weather conditions when planning bike distribution.
 
 ---
 # Overall Conclusion
+<br>
 
 ###- Bike rental demand in Seoul $\leftrightarrow$ temporal patterns and weather conditions.
 
