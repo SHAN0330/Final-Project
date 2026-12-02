@@ -408,8 +408,8 @@ class:middle
 
 - Combining these factors improves our understanding of rental demand, although the linear model cannot fully capture its complexity.
 
-- Effective bike-sharing management should consider both recurring demand patterns and changing environmental conditions.
+- Effective bg.                                     ike-sharing management should consider both recurring demand patterns and changing environmental conditions.
 ---
 class: center middle
-Thanks For Listening!
+#Thank You
 
