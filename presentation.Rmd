@@ -286,42 +286,9 @@ kable(model_comparison)
 ]
 
 ---
-<<<<<<< Updated upstream
 
 # Regression Coefficients Comparison
 
-=======
-class:center middle
-##The plot shows the average hourly bike rentals across the day in Seoul.
-##The overall distribution follows a binomial pattern, where the evening peak is higher than the morning one and the lowest point is in the early morning around 5 a.m. 
-##This indicates that bike rentals are dominated by commuting, with greater demand during the after-work period.
----
-#Average Hourly Bike Rentals by Season in Seoul
-```{r echo=TRUE,eval=FALSE}
-seasonal_avg <- bike_clean %>%
-  group_by(seasons) %>%
-  summarise(
-    avg_rentals = mean(rented_bike_count)
-  )
-  ggplot(seasonal_avg,
-       aes(
-         x = factor(seasons,
-                    levels = c("Spring", "Summer", "Autumn", "Winter")),
-                    y = avg_rentals,
-                    fill = seasons
-                    )) +
-  geom_col() +
-  labs(
-    title = "Average Bike Rentals by Season in Seoul",
-    x = "Season",
-    y = "Average Number of Bike Rentals Per Hour"
-  ) +
-  theme_minimal()
-  
-```
----
-class:center middle
->>>>>>> Stashed changes
 ```{r echo=FALSE}
 coefficient_comparison <- data.frame(
   Variable = c("Temperature",

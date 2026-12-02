@@ -157,42 +157,9 @@ Rentals ~ Temperature + Humidity + Rain Status + Hour + Season + Holiday
 ]
 
 ---
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; Updated upstream
 
 # Regression Coefficients Comparison
 
-=======
-class:center middle
-##The plot shows the average hourly bike rentals across the day in Seoul.
-##The overall distribution follows a binomial pattern, where the evening peak is higher than the morning one and the lowest point is in the early morning around 5 a.m. 
-##This indicates that bike rentals are dominated by commuting, with greater demand during the after-work period.
----
-#Average Hourly Bike Rentals by Season in Seoul
-
-``` r
-seasonal_avg &lt;- bike_clean %&gt;%
-  group_by(seasons) %&gt;%
-  summarise(
-    avg_rentals = mean(rented_bike_count)
-  )
-  ggplot(seasonal_avg,
-       aes(
-         x = factor(seasons,
-                    levels = c("Spring", "Summer", "Autumn", "Winter")),
-                    y = avg_rentals,
-                    fill = seasons
-                    )) +
-  geom_col() +
-  labs(
-    title = "Average Bike Rentals by Season in Seoul",
-    x = "Season",
-    y = "Average Number of Bike Rentals Per Hour"
-  ) +
-  theme_minimal()
-```
----
-class:center middle
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; Stashed changes
 
 |Variable    | Weather_Model| Adjusted_Weather_Model| CI_Lower| CI_Upper|
 |:-----------|-------------:|----------------------:|--------:|--------:|
@@ -215,7 +182,7 @@ class:center middle
 # Residual Analysis for Model 3
 .pull-left[
 
-&lt;img src="presentation_files/figure-html/unnamed-chunk-8-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
 ]
 
 .pull-right[
